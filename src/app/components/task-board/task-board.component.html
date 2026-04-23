@@ -1,0 +1,21 @@
+<main>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <app-task-column
+      title="Para fazer"
+      status="todo"
+      [tasks]="taskService.todoTasks()"
+    />
+
+    <app-task-column
+      title="Em andamento"
+      status="doing"
+      [tasks]="taskService.doingTasks()"
+    />
+
+    <app-task-column
+      title="Concluídas"
+      status="done"
+      [tasks]="taskService.doneTasks()"
+    />
+  </div>
+</main>

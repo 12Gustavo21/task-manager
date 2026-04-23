@@ -1,0 +1,23 @@
+<section>
+  <h2 class="mb-2 font-semibold text-slate-800">{{ title }}</h2>
+
+  <div
+    class="min-h-[220px] space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+    [attr.data-status]="status"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop()"
+  >
+    <ng-container *ngIf="tasks.length > 0; else emptyState">
+      <app-task-card
+        *ngFor="let task of tasks; trackBy: trackByTaskId"
+        [task]="task"
+      />
+    </ng-container>
+
+    <ng-template #emptyState>
+      <div class="rounded-lg border border-dashed border-slate-200 p-4 text-sm text-slate-400">
+        Nenhuma tarefa nesta coluna.
+      </div>
+    </ng-template>
+  </div>
+</section>

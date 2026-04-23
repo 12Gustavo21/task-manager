@@ -1,0 +1,21 @@
+<header class="mb-6">
+  <h1 class="text-3xl font-bold text-slate-800">Gerenciador de Tarefas - Estudos</h1>
+  <p class="mt-1 text-slate-600">
+    Cards em 3 colunas: Para fazer, Em andamento e Concluídas.
+  </p>
+
+  <div class="mt-6 flex items-center justify-between gap-4">
+    <p class="text-slate-600">
+      Adicione novas tarefas pelo botão <span class="font-semibold">+</span>.
+    </p>
+
+    <button
+      type="button"
+      aria-label="Adicionar tarefa"
+      class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-2xl text-white transition hover:bg-indigo-700"
+      (click)="taskService.openCreateModal()"
+    >
+      +
+    </button>
+  </div>
+</header>
